@@ -1,0 +1,36 @@
+@WeatherApi_HostAddress = http://localhost:5283
+
+### Stationen auflisten
+GET {{WeatherApi_HostAddress}}/api/Weather/stations
+Accept: application/json
+
+### Station anlegen
+POST {{WeatherApi_HostAddress}}/api/Weather/AddDwdStation
+Content-Type: application/json
+
+{
+  "stationid": "01001",
+  "name": "Teststation",
+  "latitude": 51.95,
+  "longitude": 7.02,
+  "stationtype": "Temperatur"
+}
+
+### Station anhand der internen Datenbank-ID laden
+GET {{WeatherApi_HostAddress}}/api/Weather/stations/1
+Accept: application/json
+
+### Station aktualisieren
+PUT {{WeatherApi_HostAddress}}/api/Weather/stations/1
+Content-Type: application/json
+
+{
+  "stationid": "01001",
+  "name": "Aktualisierte Teststation",
+  "latitude": 51.96,
+  "longitude": 7.03,
+  "stationtype": "Temperatur"
+}
+
+### Station löschen
+DELETE {{WeatherApi_HostAddress}}/api/Weather/stations/1
